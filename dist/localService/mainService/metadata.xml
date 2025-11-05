@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="xBPCFNxI_AIF_AGEING_MAP_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="xAIFxi_interface_valuehelpType" sap:label="Interface Value Help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ns"/>
+                    <PropertyRef Name="ifname"/>
+                    <PropertyRef Name="ifversion"/>
+                </Key>
+                <Property Name="ns" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="UpperCase" sap:label="Namespace"/>
+                <Property Name="ifname" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Interface Name"/>
+                <Property Name="ifversion" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:label="Interface Version"/>
+                <Property Name="ifdisplay" Type="Edm.String" MaxLength="120" sap:label="Interface Disp. Name" sap:quickinfo="Interface display name"/>
+                <Property Name="ifdesc" Type="Edm.String" MaxLength="50" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="xAIFxI_Namespace_VHType" sap:label="Namespace Value Help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ns"/>
+                </Key>
+                <Property Name="ns" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="UpperCase" sap:text="ns_Text" sap:label="Namespace"/>
+                <Property Name="ns_Text" Type="Edm.String" MaxLength="40" sap:label="Namespace Desc." sap:quickinfo="Namespace Description" sap:creatable="false" sap:updatable="false"/>
+            </EntityType>
+            <EntityType Name="xBPCFNxI_AIF_AGEING_MAPType" sap:label="Ageing Map" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Ns"/>
+                    <PropertyRef Name="Msgguid"/>
+                    <PropertyRef Name="Ifname"/>
+                    <PropertyRef Name="Ifver"/>
+                    <PropertyRef Name="Budat"/>
+                    <PropertyRef Name="Bukrs"/>
+                </Key>
+                <Property Name="Ns" Type="Edm.String" Nullable="false" MaxLength="6" sap:display-format="UpperCase" sap:label="Namespace" sap:value-list="standard"/>
+                <Property Name="Msgguid" Type="Edm.Guid" Nullable="false" sap:display-format="UpperCase" sap:label="GUID 16" sap:quickinfo="GUID in 'CHAR' Format in Uppercase"/>
+                <Property Name="Ifname" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Interface Name" sap:value-list="standard"/>
+                <Property Name="Ifver" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:label="Interface Version"/>
+                <Property Name="Budat" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Posting Date" sap:quickinfo="Posting Date in the Document"/>
+                <Property Name="Bukrs" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="Ageing_count" Type="Edm.String" MaxLength="5" sap:label="Ageing Bracket"/>
+                <Property Name="Docamt30" Type="Edm.Decimal" Precision="24" Scale="3" sap:label="Amount in GCurr" sap:quickinfo="Amount in Group Currency"/>
+                <Property Name="Currkey30" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Group Currency" sap:quickinfo="Group Currency Key" sap:semantics="currency-code"/>
+            </EntityType>
+            <EntityContainer Name="xBPCFNxI_AIF_AGEING_MAP_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="xAIFxi_interface_valuehelp" EntityType="xBPCFNxI_AIF_AGEING_MAP_CDS.xAIFxi_interface_valuehelpType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="xAIFxI_Namespace_VH" EntityType="xBPCFNxI_AIF_AGEING_MAP_CDS.xAIFxI_Namespace_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="xBPCFNxI_AIF_AGEING_MAP" EntityType="xBPCFNxI_AIF_AGEING_MAP_CDS.xBPCFNxI_AIF_AGEING_MAPType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="xBPCFNxI_AIF_AGEING_MAP_CDS.xBPCFNxI_AIF_AGEING_MAPType/Ns" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Namespace Value Help"/>
+                        <PropertyValue Property="CollectionPath" String="xAIFxI_Namespace_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Ns"/>
+                                    <PropertyValue Property="ValueListProperty" String="ns"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ns_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="xBPCFNxI_AIF_AGEING_MAP_CDS.xBPCFNxI_AIF_AGEING_MAPType/Ifname" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Interface Value Help"/>
+                        <PropertyValue Property="CollectionPath" String="xAIFxi_interface_valuehelp"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Ifname"/>
+                                    <PropertyValue Property="ValueListProperty" String="ifname"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ns"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ifversion"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ifdisplay"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ifdesc"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="xBPCFNxI_AIF_AGEING_MAP_CDS.xBPCFNxI_AIF_AGEING_MAP_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <atom:link rel="self" href="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/bpcfn/I_AIF_AGEING_MAP_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://VHQBPXFFWD01.RISESAP.BP.COM:44380/sap/opu/odata/bpcfn/I_AIF_AGEING_MAP_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
